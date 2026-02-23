@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineList</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">🎬 CineList</div>
+        <nav>
+            <a class="active" href="#">Browse</a>
+            <a href="#">Request</a>
+        </nav>
+        <div class="profile"></div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-left">
+            <span class="badge">Featured Title</span>
+            <h1>OPPENHEIMER</h1>
+            <p>
+                The story of American scientist J. Robert Oppenheimer and
+                his role in the development of the atomic bomb.
+                A cinematic masterpiece by Christopher Nolan.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="primary">▶ Watch Trailer</button>
+                <button class="secondary">+ Watchlist</button>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4" alt="Featured Movie">
+        </div>
+    </section>
+
+    <!-- DISCOVER SECTION -->
+    <section class="discover">
+        <div class="discover-header">
+            <h2>DISCOVER MOVIES</h2>
+            <div class="filter">Recently Added ▾</div>
+        </div>
+
+        <div class="movie-grid" id="movieGrid">
+            <!-- Movie cards will be injected here by JavaScript -->
+        </div>
+
+        <div class="explore">
+            <button class="secondary">Explore More</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2024 CineList Inc. High-contrast entertainment.</p>
+        <div class="footer-links">
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="#">Support</a>
+        </div>
+    </footer>
+
+    <script>
+        const API_KEY = "8f311f7823e6c0bf4fa78b70065d23e7";
+        const movieGrid = document.getElementById("movieGrid");
+
+        async function fetchMovies() {
+            const res = await fetch(
+                `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}`
+            );
+            const data = await res.json();
+            displayMovies(data.results);
+        }
+
+        function displayMovies(movies) {
+            movieGrid.innerHTML = "";
+
+            movies.slice(0, 15).forEach(movie => {
+                const movieCard = document.createElement("div");
+                movieCard.classList.add("card");
+
+                movieCard.innerHTML = `
+      <span class="year">${movie.release_date?.split("-")[0] || "N/A"}</span>
+      <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" />
+      <div class="card-content">
+        <h3>${movie.title}</h3>
+        <p>Rating: ${movie.vote_average}</p>
+        <button onclick="viewDetails(${movie.id})">View Info</button>
+      </div>
+    `;
+
+                movieGrid.appendChild(movieCard);
+            });
+        }
+
+        function viewDetails(id) {
+            alert("Movie ID: " + id);
+        }
+
+        fetchMovies();
+    </script>
+
+</body>
+
+</html>
